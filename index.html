@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Egg playtest</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="icon" href="./assets/favicon-64-CqKTTzEe.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#14161c;font:700 16px system-ui;touch-action:none;user-select:none;-webkit-user-select:none}canvas{display:block}#note{display:none}
+#splash{position:fixed;inset:0;z-index:2147483000;background:#fdf6e0;color:#26231f;font-family:Fredoka,system-ui,sans-serif;font-weight:500;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 24px;transition:opacity .35s}
+#splash.gone{opacity:0;pointer-events:none}
+#splash p{margin:0}#by{font-size:clamp(17px,4.6vh,30px)}#splash h1{margin:0;font-size:clamp(38px,13vh,92px);line-height:1.05;font-weight:700}
+#go{all:unset;box-sizing:border-box;position:relative;overflow:hidden;margin-top:clamp(16px,6vh,44px);width:min(300px,70vw);height:58px;border-radius:29px;background:#e4dabb;font-size:21px;font-weight:700;display:grid;place-items:center;cursor:default}
+#go i{position:absolute;inset:0;background:#f9c22e;transform-origin:0 50%;transform:scaleX(0);transition:transform .2s}#go b{position:relative}
+#go.ready{background:#e8341c;color:#fff;cursor:pointer}#go.ready i{display:none}#go:focus-visible{outline:3px solid #26231f;outline-offset:3px}
+#how{margin-top:14px!important;font-size:15px;line-height:1.4;max-width:560px}
+#splash img{position:absolute;right:24px;bottom:18px;height:clamp(30px,9vh,56px)}
+#turn{display:none;position:fixed;left:0;right:0;bottom:7%;z-index:98;text-align:center;color:#fff;font:500 18px Fredoka,system-ui;pointer-events:none}
+@media(orientation:portrait){#splash img{right:auto;left:50%;transform:translateX(-50%);bottom:30px}#turn{display:block}}
+</style>  <script type="module" crossorigin src="./assets/main-CeVfrF66.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-De7zxyeg.js">
+  <link rel="modulepreload" crossorigin href="./assets/runtime-2r0Jwgw5.js">
+</head>
+<body><div id="note"></div>
+<div id="splash"><p id="by">Designed by</p><h1>Damon Lee</h1><button id="go" disabled><i></i><b>Loading</b></button>
+<p id="how"></p><img src="./assets/logo-3_g1EzW_.png" alt="Sauce Games"></div>
+<div id="turn">Turn your phone sideways</div>
+<script>
+{
+  const $ = i => document.getElementById(i), go = $('go'), bar = go.querySelector('i'), word = go.querySelector('b'), splash = $('splash');
+  $('how').textContent = matchMedia('(pointer: coarse)').matches ? 'Hold your phone sideways. Left thumb runs, right thumb looks around.' : 'WASD or arrow keys to run, Space to jump, drag the mouse to look around.';
+  const stop = why => { if (!splash.classList.contains('gone')) { word.textContent = 'Could not start'; $('how').textContent = why; } };
+  addEventListener('error', e => { if (e.error) stop('Reload the page to try again. (' + String(e.message).slice(0, 120) + ')'); }); addEventListener('unhandledrejection', e => stop('Reload the page to try again. (' + String(e.reason?.message ?? e.reason).slice(0, 120) + ')'));
+  window.playtest = {report: null,
+    step(n, of) { bar.style.transform = `scaleX(${n / of})`; word.textContent = `Loading ${Math.round(n / of * 100)} %`; },
+    ready(report) { this.report = report; go.disabled = false; go.className = 'ready'; word.textContent = 'Play'; }};
+  go.onclick = () => { splash.classList.add('gone'); setTimeout(() => splash.remove(), 400); go.blur(); window.focus(); if (matchMedia('(pointer: coarse)').matches) document.documentElement.requestFullscreen?.().then(() => screen.orientation?.lock?.('landscape')).catch(() => {}); };
+}
+</script></body></html>
